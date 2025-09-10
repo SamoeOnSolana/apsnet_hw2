@@ -1,0 +1,18 @@
+@page
+@model ContactModel
+<h2>Contact</h2>
+
+<form method="post">
+    <label>Ім'я</label>
+    <input asp-for="Name" />
+    <button type="submit">Відправити</button>
+    @Html.AntiForgeryToken()
+    
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Greeting))
+{
+    <div>@Model.Greeting</div>
+}
+
+

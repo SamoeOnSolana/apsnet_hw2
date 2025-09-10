@@ -1,0 +1,17 @@
+@page
+@model FeedbackModel
+<h2>Feedback</h2>
+
+<form method="post">
+    <label>Коментар</label>
+    <textarea asp-for="Comment"></textarea>
+    <button type="submit">Відправити</button>
+    @Html.AntiForgeryToken()
+</form>
+
+@if (ViewData["Saved"] != null)
+{
+    <div>@ViewData["Saved"]</div>
+}
+
+
